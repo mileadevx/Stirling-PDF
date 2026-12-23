@@ -14,7 +14,7 @@ env:
 jobs:
   cleanup:
     if: github.event.action == 'closed'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       pull-requests: write
       issues: write

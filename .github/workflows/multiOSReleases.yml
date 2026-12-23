@@ -39,7 +39,7 @@ permissions:
 jobs:
   determine-matrix:
     if: ${{ vars.CI_PROFILE != 'lite' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
       version: ${{ steps.versionNumber.outputs.versionNumber }}
@@ -117,7 +117,7 @@ jobs:
 
   build-jars:
     needs: determine-matrix
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         variant:
@@ -726,7 +726,7 @@ jobs:
 
   collect-and-release:
     needs: [determine-matrix, build, build-jars]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
     steps:

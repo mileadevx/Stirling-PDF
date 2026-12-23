@@ -15,7 +15,7 @@ permissions:
 jobs:
   playwright-all-browsers:
     name: Playwright (chromium + firefox + webkit)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
@@ -60,7 +60,7 @@ jobs:
   # a day.
   a11y-all-stories:
     name: a11y (every story, light + dark)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Two full sweeps (one per theme), each ~30 minutes of browser time.
     timeout-minutes: 120
     steps:
