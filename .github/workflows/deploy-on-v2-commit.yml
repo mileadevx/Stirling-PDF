@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   deploy-v2-on-push:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: deploy-v2-push-V2
       cancel-in-progress: true

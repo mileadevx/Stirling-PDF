@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   get-release-info:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version: ${{ steps.info.outputs.version }}
       dmg_sha256: ${{ steps.hashes.outputs.dmg_sha256 }}
@@ -74,7 +74,7 @@ jobs:
 
   update-homebrew-and-scoop:
     needs: get-release-info
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
     steps:

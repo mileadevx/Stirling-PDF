@@ -13,7 +13,7 @@ permissions:
 jobs:
   playwright-e2e:
     name: playwright-e2e (${{ matrix.browser }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       # One browser breaking must not mask a failure in another - report all.
       fail-fast: false

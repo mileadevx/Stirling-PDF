@@ -33,7 +33,7 @@ permissions:
 jobs:
   files-changed:
     name: detect what files changed
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 3
     outputs:
       build: ${{ steps.changes.outputs.build }}
@@ -63,7 +63,7 @@ jobs:
   gradle-cache-prime:
     name: Prime shared Gradle cache
     needs: [files-changed]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -301,7 +301,7 @@ jobs:
       - generated-models
       - pre-commit
       - dependency-review
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@bf7454d06d71f1098171f2acdf0cd4708d7b5920 # v2.20.0
