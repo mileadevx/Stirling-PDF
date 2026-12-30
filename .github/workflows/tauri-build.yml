@@ -107,7 +107,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.determine-matrix.outputs.matrix) }}
-    runs-on: ${{ matrix.platform == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.platform == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.platform }}
+    runs-on: ${{ matrix.platform == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.platform == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER_2204 || matrix.platform }}
     env:
       SM_API_KEY: ${{ secrets.SM_API_KEY }}
       WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
