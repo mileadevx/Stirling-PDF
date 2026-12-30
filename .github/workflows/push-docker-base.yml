@@ -18,7 +18,7 @@ permissions:
 jobs:
   push-base:
     if: ${{ vars.CI_PROFILE != 'lite' && github.actor == 'Frooodle' }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       packages: write
       id-token: write

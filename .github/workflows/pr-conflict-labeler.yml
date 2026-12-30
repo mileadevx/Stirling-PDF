@@ -25,7 +25,7 @@ env:
 jobs:
   label-conflicts:
     name: Label conflicted PRs
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       issues: write

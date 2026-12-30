@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   rollback:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       packages: write
     steps:

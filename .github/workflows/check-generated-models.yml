@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   generated-models:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       pull-requests: write
